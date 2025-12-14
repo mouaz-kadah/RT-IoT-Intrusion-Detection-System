@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Attack Classification Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="dashboard">
+
+        <aside class="sidebar glass">
+
+            <h2 class="sidebar-title">⚡ Cyber Controls</h2>
+
+            <button class="side-btn" onclick="loadSample()">📥 Load Sample</button>
+            <button class="side-btn" onclick="sendRequest()">🔍 Predict Attack</button>
+            <button class="side-btn" onclick="clearJson()">🧹 Clear JSON</button>
+            <button class="side-btn" onclick="copyJson()">📄 Copy JSON</button>
+
+            <h3 class="history-header">📘 Recent Predictions</h3>
+            <ul id="historyList" class="history-list"></ul>
+
+        </aside>
+
+
+        <main class="main">
+
+            <h1 class="main-title">Real-Time Cyber Attack Classifier</h1>
+
+            <section class="glass panel input-panel">
+                <h2>Input JSON</h2>
+                <textarea id="jsonInput" class="json-box" placeholder="{ ... }"></textarea>
+            </section>
+
+
+            <div class="result-chart-row">
+
+                <section id="resultBox" class="glass panel result-panel">
+
+                    <h2>Prediction Result</h2>
+
+                    <p><strong>Severity:</strong>
+                        <span id="attackSeverity" class="sev-low">-</span>
+                    </p>
+
+                    <p><strong>Attack ID:</strong>
+                        <span id="attackId">-</span>
+                    </p>
+
+                    <p><strong>Attack Name:</strong>
+                        <span id="attackName">-</span>
+                    </p>
+
+                    <p><strong>Response Time:</strong>
+                        <span id="responseTime">- ms</span>
+                    </p>
+
+                    <div id="qrContainer" class="qr-box"></div>
+
+                </section>
+
+                <section class="glass panel chart-panel small-chart">
+                    <h2>Threat Distribution</h2>
+                    <canvas id="attackChart"></canvas>
+                </section>
+
+            </div>
+
+
+            <section class="glass panel table-panel">
+                <h2>Sample Features</h2>
+
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Feature</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sampleTableBody"></tbody>
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
